@@ -954,7 +954,7 @@ Example
 ```
 
 ### Withdrawal information
-POST https://api.bibox.com/v1/transfer
+POST https://api.bibox.cc/v1/transfer
 
 
 Request parameter
