@@ -4,13 +4,13 @@ Apikey is required before using REST API to trade and view assets.
 Limited speed strategy: For the same apikey, the api request is 30 times/5 seconds; for the same ip, when the number of cmd requests exceeds 15 for one api, the speed limit will be 1 time / 1 second.
 
 ### Apply for apikey
-* log in https://www.BiboxEurope.com/
+* log in https://www.bibox.cc/
 * Accnount information -> API
 * apikey and secret are generated according to the instruction, please keep it carefully
 
 ### Set apikey operating authorization
 
-* log in https://www.BiboxEurope.com/
+* log in https://www.bibox.cc/
 * Accnount information -> API -> Edit
 * set apikey authorization
 

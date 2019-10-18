@@ -3,7 +3,7 @@
 BiboxEurope provides a new set of API for users, to help them access BiboxEurope trading system quickly, implementing programmed transaction. 
 
 ### API request url
-https://api.BiboxEurope.com
+https://api.bibox.cc
 
 API allows the following functions:
 
