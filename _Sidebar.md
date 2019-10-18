@@ -1,4 +1,4 @@
-Bibox Exchange provides REST API and WebSocket API, which are convenient for investors to view the market and trade easily. 
+BiboxEurope Exchange provides REST API and WebSocket API, which are convenient for investors to view the market and trade easily. 
 
 ### Bibox Exchange
 https://www.bibox.com
