@@ -3,7 +3,7 @@
 
 ### 1. Access to the url
 
-- BiboxEurope market request url: wss://push.BiboxEurope.com/
+- BiboxEurope market request url: wss://push.bibox.cc/
 
 Rate Limiting Policy: To improve data concurrent processing performance, a Websocket connection allows up to 20 channel subscriptions. If you need a large number of subscriptions, you can create multiple Websocket connections.
 
@@ -105,13 +105,13 @@ Use channel to Subcribe data, the grammar is as follows
 
 | Channel Type   | Channel Format                        | Description                                       |
 | ------------- | --------------------------------- | ---------------------------------------- |
-| Kline         | BiboxEurope_sub_spot_$pair_kline_$period| K line data, including the opening price, the highest price, the lowest price, the closing price, the trading volume in unit time interval, $period is Optional values: { 1min, 5min, 15min, 30min, 1hour, 2hour, 4hour, 6hour, 12hour, day, week }|
-| Market        | BiboxEurope_sub_spot_ALL_ALL_market     | market information, including the information of lastest price, the highest price in 24h, the lowest price in 24h, the trading volume in 24h of all trading pairs|
-| Depth         | BiboxEurope_sub_spot_$pair_depth        | the depth of handicap, return the lastest 200 pieces of information about trading depth |
-| Ticker        | BiboxEurope_sub_spot_$pair_ticker       | Ticker，return the information of lastest price, the lowest ask price and volume, the highest bid pirce and volume of specific trading pairs                               |
-| Deals         | BiboxEurope_sub_spot_$pair_deals        | trading records, including the information of trading price, trading volume, trading sides                                    |
+| Kline         | bibox_sub_spot_$pair_kline_$period| K line data, including the opening price, the highest price, the lowest price, the closing price, the trading volume in unit time interval, $period is Optional values: { 1min, 5min, 15min, 30min, 1hour, 2hour, 4hour, 6hour, 12hour, day, week }|
+| Market        | bibox_sub_spot_ALL_ALL_market     | market information, including the information of lastest price, the highest price in 24h, the lowest price in 24h, the trading volume in 24h of all trading pairs|
+| Depth         | bibox_sub_spot_$pair_depth        | the depth of handicap, return the lastest 200 pieces of information about trading depth |
+| Ticker        | bibox_sub_spot_$pair_ticker       | Ticker，return the information of lastest price, the lowest ask price and volume, the highest bid pirce and volume of specific trading pairs                               |
+| Deals         | bibox_sub_spot_$pair_deals        | trading records, including the information of trading price, trading volume, trading sides                                    |
 
-* `$pair` a trading pair, **must be capitalized**，optional values: { BIX_BTC, BIX_ETH, BTC_USDT, ETH_USDT...... }
+* `$pair` a trading pair, **must be capitalized**，optional values: { ETH_BTC, BIX_ETH, BTC_EUR, ETH_EUR...... }
 
 ### 6. Subscribe(addChannel)
 
@@ -154,7 +154,7 @@ After buliding the connection with WebSocket API, sending the data with the foll
 ```
 {
   "event": "addChannel",
-  "channel": "BiboxEurope_sub_spot_BIX_BTC_kline_1min"
+  "channel": "bibox_sub_spot_ETH_BTC_kline_1min"
 }
 ```
 * `"channel"` is **channel format** ，refer to **channel format** at `"5. Channel Format"`.
@@ -162,7 +162,7 @@ After buliding the connection with WebSocket API, sending the data with the foll
 The example of subscribing success return data 
 ```
 [{
-  "channel": "BiboxEurope_sub_spot_BIX_BTC_kline_1min",
+  "channel": "bibox_sub_spot_ETH_BTC_kline_1min",
   "data_type": 0, //Subscribe one time of returning total value sucessfully, then return increment value 
   "data": 
   [
@@ -203,7 +203,7 @@ data description
 Client will receive the incremental data as long as **Kline** updates, for example
 ```json
 [{
-  "channel": "BiboxEurope_sub_spot_BIX_BTC_kline_1min",
+  "channel": "bibox_sub_spot_ETH_BTC_kline_1min",
   "data_type": 1, 
   "data": 
   [
@@ -235,14 +235,14 @@ subscribe wrongly (wrong pair, capitalized sensitively)
 ```
 {
   "event": "addChannel",
-  "channel": "BiboxEurope_sub_spot_bix_btc_kline_1min"
+  "channel": "bibox_sub_spot_ETH_BTC_kline_1min"
 }
 ```
 
 The example of subscribing wrongly return data
 ```
 {
-  "channel": "BiboxEurope_sub_spot_bix_btc_kline_1min",
+  "channel": "bibox_sub_spot_ETH_BTC_kline_1min",
   "error": 
   {
        "code": "3009",
@@ -269,6 +269,6 @@ WebSocket Client can cancel the subscription, WebSocket Server will not send the
 ```
 {
   "event": "removeChannel",
-  "channel": "BiboxEurope_sub_spot_BIX_BTC_kline_1min"
+  "channel": "bibox_sub_spot_ETH_BTC_kline_1min"
 }
 ```

@@ -1,29 +1,29 @@
 **Table of Contents**
 
 - [WebSocket API Reference](#websocket-api-reference)
-- [Subscribe Kline  BiboxEurope_sub_spot_$pair_kline_$period](#subscribe-kline--BiboxEurope_sub_spot_pair_kline_period)
-- [Subscribe Market  BiboxEurope_sub_spot_ALL_ALL_market](#subscribe-market--BiboxEurope_sub_spot_all_all_market)
-- [Subscribe Depth BiboxEurope_sub_spot_$pair_depth](#subscribe-depth-BiboxEurope_sub_spot_pair_depth)
-- [Subscribe Deals BiboxEurope_sub_spot_$pair_deals](#subscribe-deals-BiboxEurope_sub_spot_pair_deals)
-- [Subscribe Ticker BiboxEurope_sub_spot_$pair_ticker](#subscribe-ticker-BiboxEurope_sub_spot_pair_ticker)
-- [Subscribe Login BiboxEurope_sub_spot_ALL_ALL_login](#subscribe-login-BiboxEurope_sub_spot_all_all_login)
+- [Subscribe Kline  bibox_sub_spot_$pair_kline_$period](#subscribe-kline--bibox_sub_spot_pair_kline_period)
+- [Subscribe Market  bibox_sub_spot_ALL_ALL_market](#subscribe-market--bibox_sub_spot_all_all_market)
+- [Subscribe Depth bibox_sub_spot_$pair_depth](#subscribe-depth-bibox_sub_spot_pair_depth)
+- [Subscribe Deals bibox_sub_spot_$pair_deals](#subscribe-deals-bibox_sub_spot_pair_deals)
+- [Subscribe Ticker bibox_sub_spot_$pair_ticker](#subscribe-ticker-bibox_sub_spot_pair_ticker)
+- [Subscribe Login bibox_sub_spot_ALL_ALL_login](#subscribe-login-bibox_sub_spot_all_all_login)
 
 
 ## WebSocket API Reference
 
-## Subscribe Kline  BiboxEurope_sub_spot_$pair_kline_$period
+## Subscribe Kline  bibox_sub_spot_$pair_kline_$period
 
 After buliding the connection with WebSocket API, sending the data with the following format to server to subscribe data
 ```
 {
   "event": "addChannel",
-  "channel": "BiboxEurope_sub_spot_$pair_kline_$period"
+  "channel": "bibox_sub_spot_$pair_kline_$period"
 }
 ```
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ------------ | ----- | ------ | ----------------- | ----- | ---------------------------------------- |
-| pair       | true  | string | Trading pair         |       | BIX_BTC, BIX_ETH, BTC_USDT, ETH_USDT......|
+| pair       | true  | string | Trading pair         |       | ETH_BTC,BTC_EUR,BTC_CHF...|
 | period       | true  | string | K line period          |       | 1min, 5min, 15min, 30min, 1hour, 2hour, 4hour, 6hour, 12hour, day, week |
 
 **the example of subscribing correctly**
@@ -32,14 +32,14 @@ subscribe correctly
 ```
 {
   "event": "addChannel",
-  "channel": "BiboxEurope_sub_spot_BIX_BTC_kline_1min"
+  "channel": "bibox_sub_spot_ETH_BTC_kline_1min"
 }
 ```
 
 The example of subscribing success return data 
 ```
 [{
-  "channel": "BiboxEurope_sub_spot_BIX_BTC_kline_1min",
+  "channel": "bibox_sub_spot_ETH_BTC_kline_1min",
   "data_type": 0, //Subscribe one time of returning total value sucessfully, then return increment value
   "data": 
   [
@@ -80,7 +80,7 @@ data description
 Client will receive the incremental data as long as **Kline** updates, for example
 ```json
 [{
-  "channel": "BiboxEurope_sub_spot_BIX_BTC_kline_1min",
+  "channel": "bibox_sub_spot_ETH_BTC_kline_1min",
   "data_type": 1, 
   "data": 
   [
@@ -112,14 +112,14 @@ subscribe wrongly (wrong pair, capitalized sensitively)
 ```
 {
   "event": "addChannel",
-  "channel": "BiboxEurope_sub_spot_bix_btc_kline_1min"
+  "channel": "bibox_sub_spot_ETH_BTC_kline_1min"
 }
 ```
 
 The example of subscribing wrongly return data
 ```
 {
-  "channel": "BiboxEurope_sub_spot_bix_btc_kline_1min",
+  "channel": "bibox_sub_spot_ETH_BTC_kline_1min",
   "error": 
   {
        "code": "3009",
@@ -128,13 +128,13 @@ The example of subscribing wrongly return data
 }
 ```
 
-## Subscribe Market  BiboxEurope_sub_spot_ALL_ALL_market 
+## Subscribe Market  bibox_sub_spot_ALL_ALL_market 
 
 After buliding the connection with WebSocket API, sending the data with the following format to server to subscribe data
 ```
 {
   "event": "addChannel",
-  "channel": "BiboxEurope_sub_spot_ALL_ALL_market"
+  "channel": "bibox_sub_spot_ALL_ALL_market"
 }
 ```
 
@@ -145,14 +145,14 @@ subscribe correctly
 ```
 {
   "event": "addChannel",
-  "channel": "BiboxEurope_sub_spot_ALL_ALL_market"
+  "channel": "bibox_sub_spot_ALL_ALL_market"
 }
 ```
 
 The example of subscribing success return data 
 ```
 [{
-  "channel": "BiboxEurope_sub_spot_ALL_ALL_market",
+  "channel": "bibox_sub_spot_ALL_ALL_market",
   "data_type": 0, 
   "data":
     [
@@ -222,7 +222,7 @@ data description
 Client will receive the incremental data as long as **Market** updates, for example
 ```
 [{
-  "channel": "BiboxEurope_sub_spot_ALL_ALL_market",
+  "channel": "bibox_sub_spot_ALL_ALL_market",
   "data_type": 1, 
   "data":
     [
@@ -248,19 +248,19 @@ Client will receive the incremental data as long as **Market** updates, for exam
 }]
 ```
 
-## Subscribe Depth BiboxEurope_sub_spot_$pair_depth
+## Subscribe Depth bibox_sub_spot_$pair_depth
 
 After buliding the connection with WebSocket API, sending the data with the following format to server to subscribe data
 ```
 {
   "event": "addChannel",
-  "channel": "BiboxEurope_sub_spot_$pair_depth"
+  "channel": "bibox_sub_spot_$pair_depth"
 }
 ```
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ------------ | ----- | ------ | ----------------- | ----- | ---------------------------------------- |
-| pair       | true  | string | Trading pair                |       | BIX_BTC, BIX_ETH, BTC_USDT, ETH_USDT......|
+| pair       | true  | string | Trading pair                |       | ETH_BTC, BIX_ETH, BTC_EUR, ETH_EUR......|
 
 
 **the example of subscribing correctly**
@@ -269,17 +269,17 @@ subscribe correctly
 ```
 {
   "event": "addChannel",
-  "channel": "BiboxEurope_sub_spot_BIX_BTC_depth"
+  "channel": "bibox_sub_spot_ETH_BTC_depth"
 }
 ```
 
 The example of subscribing success return data 
 ```
 [{
-    "channel": "BiboxEurope_sub_spot_BIX_BTC_depth",
+    "channel": "bibox_sub_spot_ETH_BTC_depth",
     "data_type": 0,
     "data": {
-        "pair":"BIX_BTC",
+        "pair":"ETH_BTC",
         "update_time":1536648343927,
         "asks":[
             {
@@ -319,10 +319,10 @@ datadescription
 Client will receive the all measured data as long as **Depth** updates, for example
 ```
 [{
-    "channel": "BiboxEurope_sub_spot_BIX_BTC_depth",
+    "channel": "bibox_sub_spot_ETH_BTC_depth",
     "data_type": 1,
     "data": {
-        "pair":"BIX_BTC",
+        "pair":"ETH_BTC",
         "update_time":1536648343927,
         "asks":[
             {
@@ -350,18 +350,18 @@ Client will receive the all measured data as long as **Depth** updates, for exam
 }]
 ```
 
-## Subscribe Deals BiboxEurope_sub_spot_$pair_deals
+## Subscribe Deals bibox_sub_spot_$pair_deals
 
 ```
 {
   "event": "addChannel",
-  "channel": "BiboxEurope_sub_spot_$pair_deals"
+  "channel": "bibox_sub_spot_$pair_deals"
 }
 ```
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ------------ | ----- | ------ | ----------------- | ----- | ---------------------------------------- |
-| pair       | true  | string | Trading pair                |       | BIX_BTC, BIX_ETH, BTC_USDT, ETH_USDT......|
+| pair       | true  | string | Trading pair                |       | ETH_BTC, BIX_ETH, BTC_EUR, ETH_EUR......|
 
 
 **the example of subscribing correctly**
@@ -370,19 +370,19 @@ subscribe correctly
 ```
 {
   "event": "addChannel",
-  "channel": "BiboxEurope_sub_spot_BIX_BTC_deals"
+  "channel": "bibox_sub_spot_ETH_BTC_deals"
 }
 ```
 
 The example of subscribing success return data 
 ```
 [{
-    "channel": "BiboxEurope_sub_spot_BIX_BTC_deals",
+    "channel": "bibox_sub_spot_ETH_BTC_deals",
     "data_type": 0,
     "data":[
         {
             "id":71890943,
-            "pair":"BIX_BTC",
+            "pair":"ETH_BTC",
             "price":"0.00006788",
             "amount":"9705.9732",
             "time":1536648308000,
@@ -390,7 +390,7 @@ The example of subscribing success return data
         },
         {
             "id":71890942,
-            "pair":"BIX_BTC",
+            "pair":"ETH_BTC",
             "price":"0.00006788",
             "amount":"11914.8712",
             "time":1536648308000,
@@ -416,7 +416,7 @@ Client will receive the incremental data as long as **Deals** updates, for examp
 
 ```
 [{
-    "channel": "BiboxEurope_sub_spot_BIX_BTC_depth",
+    "channel": "bibox_sub_spot_ETH_BTC_depth",
     "data_type": 1,
     "data":[
         {
@@ -436,18 +436,18 @@ Client will receive the incremental data as long as **Deals** updates, for examp
 }]
 ```
 
-## Subscribe Ticker BiboxEurope_sub_spot_$pair_ticker
+## Subscribe Ticker bibox_sub_spot_$pair_ticker
 
 ```
 {
   "event": "addChannel",
-  "channel": "BiboxEurope_sub_spot_$pair_ticker"
+  "channel": "bibox_sub_spot_$pair_ticker"
 }
 ```
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ------------ | ----- | ------ | ----------------- | ----- | ---------------------------------------- |
-| pair       | true  | string | Trading pair                |       | BIX_BTC, BIX_ETH, BTC_USDT, ETH_USDT......|
+| pair       | true  | string | Trading pair                |       | ETH_BTC, BIX_ETH, BTC_EUR, ETH_EUR......|
 
 
 **the example of subscribing correctly**
@@ -456,17 +456,17 @@ subscribe correctly
 ```
 {
   "event": "addChannel",
-  "channel": "BiboxEurope_sub_spot_BIX_BTC_ticker"
+  "channel": "bibox_sub_spot_ETH_BTC_ticker"
 }
 ```
 
 The example of subscribing success return data 
 ```
 [{
-    "channel": "BiboxEurope_sub_spot_BIX_BTC_ticker",
+    "channel": "bibox_sub_spot_ETH_BTC_ticker",
     "data_type": 0,
     "data":{
-        "pair":"BIX_BTC",
+        "pair":"ETH_BTC",
         "last":"0.00006837",
         "last_usd":"0.43",
         "last_cny":"2.96",
@@ -507,10 +507,10 @@ Client will receive the all measured data as long as **Ticker** updates, for exa
 
 ```
 [{
-    "channel": "BiboxEurope_sub_spot_BIX_BTC_ticker",
+    "channel": "bibox_sub_spot_ETH_BTC_ticker",
     "data_type": 1,
     "data":{
-        "pair":"BIX_BTC",
+        "pair":"ETH_BTC",
         "last":"0.00006837",
         "last_usd":"0.43",
         "last_cny":"2.96",
@@ -528,12 +528,12 @@ Client will receive the all measured data as long as **Ticker** updates, for exa
 }]
 ```
 
-## Subscribe Login BiboxEurope_sub_spot_ALL_ALL_login
+## Subscribe Login bibox_sub_spot_ALL_ALL_login
 
 ```
 {
   "event": "addChannel",
-  "channel": "BiboxEurope_sub_spot_ALL_ALL_login",
+  "channel": "bibox_sub_spot_ALL_ALL_login",
   "apikey": "thisisyourapikey",
   "sign": "thisissigneddata"
 }
@@ -553,7 +553,7 @@ Note: Subscription Login channel will push user-related messages, including: ass
 ```
 {
   "event": "addChannel",
-  "channel": "BiboxEurope_sub_spot_ALL_ALL_login",
+  "channel": "bibox_sub_spot_ALL_ALL_login",
   "apikey": "thisisyourapikey"
 }
 ```
@@ -561,7 +561,7 @@ Note: Subscription Login channel will push user-related messages, including: ass
 ```
 {
   "apikey": "thisisyourapikey",
-  "channel": "BiboxEurope_sub_spot_ALL_ALL_login",
+  "channel": "bibox_sub_spot_ALL_ALL_login",
   "event": "addChannel"
 }
 ```
@@ -569,7 +569,7 @@ Note: Subscription Login channel will push user-related messages, including: ass
 ```
 let data = {
              "apikey": "thisisyourapikey",
-             "channel": "BiboxEurope_sub_spot_ALL_ALL_login",
+             "channel": "bibox_sub_spot_ALL_ALL_login",
              "event": "addChannel"
            };
 let secret = "thisisyourapisecret";
@@ -579,7 +579,7 @@ let sign = CryptoJS.HmacMD5(JSON.stringify(data), secret).toString(); // return 
 ```
 {
   "event": "addChannel",
-  "channel": "BiboxEurope_sub_spot_ALL_ALL_login",
+  "channel": "bibox_sub_spot_ALL_ALL_login",
   "apikey": "thisisyourapikey",
   "sign": "thisissigneddata"
 }
@@ -603,7 +603,7 @@ function getSign(data) {
 
 let data = {
    "event": "addChannel",
-   "channel": 'BiboxEurope_sub_spot_ALL_ALL_login',
+   "channel": 'bibox_sub_spot_ALL_ALL_login',
    "apikey": "your apikey"
 };
 let sign = getSign(data);//return the signed data
@@ -617,7 +617,7 @@ subscribe correctly
 ```
 {
   "event": "addChannel",
-  "channel": "BiboxEurope_sub_spot_ALL_ALL_login",
+  "channel": "bibox_sub_spot_ALL_ALL_login",
   "apikey": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "sign": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 }
@@ -626,7 +626,7 @@ subscribe correctly
 the successful response
 ```
 [{
-    "channel": "BiboxEurope_sub_spot_ALL_ALL_login",
+    "channel": "bibox_sub_spot_ALL_ALL_login",
     "data_type": 0,
     "data":{ result: '订阅成功' }
 }]
@@ -637,7 +637,7 @@ Client will receive the incremental data as long as **the user-related data(asse
 Normal account assets
 ```
 [{
-     "channel":"BiboxEurope_sub_spot_ALL_ALL_login",
+     "channel":"bibox_sub_spot_ALL_ALL_login",
      "binary":"0",                              //push compressed data or not, 0-no, 1-yes
      "data_type":1,
      "data":{
@@ -660,7 +660,7 @@ Normal account assets
 Credit account assets
 ```
 [{
-     "channel":"BiboxEurope_sub_spot_ALL_ALL_login",
+     "channel":"bibox_sub_spot_ALL_ALL_login",
      "binary":"0",
      "data_type":1,
      "data":{
@@ -676,7 +676,7 @@ Credit account assets
                          "freeze":"0.00000000"
                      }
                  },
-                 "BTC_USDT":{
+                 "BTC_EUR":{
                      "BTC":{
                          "balance":"100",
                          "freeze":"0.00000000"
@@ -691,12 +691,12 @@ Credit account assets
      }
  }]
 ```
-Note: Credit account assets are distinguished by Pair. The same currencies under different pairs (such as the USDT in BIX_USDT and BTC_USDT) are not related to each other.
+Note: Credit account assets are distinguished by Pair. The same currencies under different pairs (such as the USDT in BIX_USDT and BTC_EUR) are not related to each other.
 
 Pending orders
 ```
 [{
-     "channel":"BiboxEurope_sub_spot_ALL_ALL_login",
+     "channel":"bibox_sub_spot_ALL_ALL_login",
      "binary":"0",
      "data_type":1,
      "data":{
@@ -723,7 +723,7 @@ Pending orders
 History of orders
 ```
 [{
-     "channel":"BiboxEurope_sub_spot_ALL_ALL_login",
+     "channel":"bibox_sub_spot_ALL_ALL_login",
      "binary":"0",
      "data_type":1,
      "data":{
