@@ -647,7 +647,7 @@ Normal account assets
                      "balance":"497.59601765",  //Available
                      "freeze":"0.00000000"      //Freeze   
                  },
-                 "USDT":{
+                 "EUR":{
                      "balance":"20.52027574",
                      "freeze":"22.12000000"
                  }
@@ -671,7 +671,7 @@ Credit account assets
                          "balance":"681.74441804",  //Available
                          "freeze":"0.00000000"      //Freeze
                      },
-                     "USDT":{
+                     "EUR":{
                          "balance":"0.21698199",
                          "freeze":"0.00000000"
                      }
@@ -681,7 +681,7 @@ Credit account assets
                          "balance":"100",
                          "freeze":"0.00000000"
                      },
-                     "USDT":{
+                     "EUR":{
                          "balance":"10",
                          "freeze":"0.00000000"
                      }
@@ -691,7 +691,7 @@ Credit account assets
      }
  }]
 ```
-Note: Credit account assets are distinguished by Pair. The same currencies under different pairs (such as the USDT in ETH_EUR and BTC_EUR) are not related to each other.
+Note: Credit account assets are distinguished by Pair. The same currencies under different pairs (such as the EUR in ETH_EUR and BTC_EUR) are not related to each other.
 
 Pending orders
 ```
@@ -704,7 +704,7 @@ Pending orders
              "id":159,
              "createdAt": 1512756997000,
              "account_type":0,  
-             "coin_symbol":"LTC",                    //Trading Token
+             "coin_symbol":"ETH",                    //Trading Token
              "currency_symbol":"BTC",                //Pricing Token
              "order_side":2,                         //Trading side 1-Buy, 2-Sell
              "order_type":2,                         //2-limit order
@@ -731,7 +731,7 @@ History of orders
              "id":"123432223346763",
              "createdAt": 1512756997000,
              "account_type":0,
-             "coin_symbol":"LTC",
+             "coin_symbol":"ETH",
              "currency_symbol":"BTC", 
              "order_side":2, 
              "order_type":2,

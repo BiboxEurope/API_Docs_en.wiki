@@ -104,7 +104,7 @@ Example
 {
     "result":[
         {"id":1,"pair":"ETH_BTC"},
-        {"id":2,"pair":"ETH_BTC"}
+        {"id":2,"pair":"BTC_EUR"}
     ],
     "cmd":"api/pairList"
 }
@@ -118,7 +118,7 @@ Request parameter
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
-| pair     | true  | string | Trading pair    |       | ETH_BTC, ETH_BTC, ... |
+| pair     | true  | string | Trading pair    |       | ETH_BTC, BTC_EUR, ... |
 | period     | true  | string | K line period    |       | '1min', '3min', '5min', '15min', '30min', '1hour', '2hour', '4hour', '6hour', '12hour', 'day', 'week' |
 | size     | false  | integer | how many   |   1000    | 1-1000 |
 
@@ -279,7 +279,7 @@ Request parameter
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
-| pair     | true  | string | Trading pair    |       | ETH_BTC, ETH_BTC, ... |
+| pair     | true  | string | Trading pair    |       | ETH_BTC, BTC_EUR, ... |
 
 
 POST request method: api/market
@@ -353,7 +353,7 @@ Request parameter
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
-| pair     | true  | string | Trading pair    |       | ETH_BTC, ETH_BTC, ... |
+| pair     | true  | string | Trading pair    |       | ETH_BTC, BTC_EUR, ... |
 | size     | false  | integer | how many   |   200    | 1-200 |
 
 
@@ -430,7 +430,7 @@ Request parameter
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
-| pair     | true  | string | Trading pair    |       | ETH_BTC, ETH_BTC, ... |
+| pair     | true  | string | Trading pair    |       | ETH_BTC, BTC_EUR, ... |
 | size     | false  | integer | how many   |   200    | 1-200 |
 
 
@@ -441,14 +441,14 @@ The description of return result
 {
     "result":[
         {
-            "pair":"LTC_BTC",
+            "pair":"ETH_BTC",
             "price":"0.008601",                 //Trading price
             "amount":"24.12584739",             //Trading amount
             "time":"1512721748000",             //Trading time
             "side":2                            //Taker trading side 1-Buy, 2-Sell
         },
         {
-            "pair":"LTC_BTC",
+            "pair":"ETH_BTC",
             "price":"0.008611",                 //Trading price
             "amount":"24.23584739",             //Trading amount
             "time":"1512721748000",             //Trading time
@@ -464,7 +464,7 @@ Example
 {
     "cmd": "api/deals"
     "body": {
-        "pair": "LTC_BTC"
+        "pair": "ETH_BTC"
     }
 }
 
@@ -472,14 +472,14 @@ Example
 {
     "result":[
         {
-            "pair":"LTC_BTC",
+            "pair":"ETH_BTC",
             "price":"0.008601",                 //Trading price
             "amount":"24.12584739",             //Trading amount
             "time":"1512721748000",             //Trading time
             "side":2                            //Taker trading side 1-Buy, 2-Sell
         },
         {
-            "pair":"LTC_BTC",
+            "pair":"ETH_BTC",
             "price":"0.008611",                 //Trading price
             "amount":"24.23584739",             //Trading amount
             "time":"1512721748000",             //Trading time
@@ -498,7 +498,7 @@ Request parameter
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
-| pair     | true  | string | Trading pair    |       | ETH_BTC, ETH_BTC, ... |
+| pair     | true  | string | Trading pair    |       | ETH_BTC, BTC_EUR, ... |
 
 POST request method: api/ticker
 
@@ -623,7 +623,7 @@ The description of return result
                 "USDValue":"8945419.86", 
             },
             {
-                "coin_symbol":"LTC",
+                "coin_symbol":"ETH",
                 "balance":"125.34853787",
                 "freeze":"0.00000000",
                 "BTCValue":"1100.35043000",
@@ -677,7 +677,7 @@ Example
                 "USDValue":"8945419.86",
             },
             {
-                "coin_symbol":"LTC",
+                "coin_symbol":"ETH",
                 "balance":"125.34853787",
                 "freeze":"0.00000000",
                 "BTCValue":"1100.35043000",
@@ -706,7 +706,7 @@ Request parameter
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
-| coin_symbol     | true  | string |  deposit Token   |       |  ETH, EOS, ...        |
+| coin_symbol     | true  | string |  deposit Token   |       |  ETH, ONT, ...        |
 
 
 POST request method: transfer/transferIn
@@ -743,13 +743,13 @@ Request parameter
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
-| coin_symbol     | true  | string |  withdraw Token   |       |  ETH, ETH, ...        |
+| coin_symbol     | true  | string |  withdraw Token   |       |  ETH, BTC, ...        |
 | amount     | true  | double |  withdraw amount   |       |          |
 | totp_code     | false  | integer |  google code  |       |  New address required,Old address ignored     |
 | trade_pwd     | false  | string |  trade password   |       | New address required,Old address ignored       |
 | addr     | true  | string |  withdraw address   |       |         |
 | addr_remark     | true  | string |  the remark of withdraw address   |       |        |
-| memo     | false  | string |  withdraw tag   |       |  memo is required for some tokens, such as EOS    |
+| memo     | false  | string |  withdraw tag   |       |  memo is required for some tokens, such as ONT    |
 
 
 POST request method: transfer/transferOut
@@ -793,7 +793,7 @@ Request parameter
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
 | filter_type     | false  | integer |  filter type   |    0   |   0-all，1-deposit is in process，2-deposit finished，3-deposit failed       |
-| coin_symbol     | false  | string |  deposit token   |       |  ETH, ETH, ...        |
+| coin_symbol     | false  | string |  deposit token   |       |  ETH, BTC, ...        |
 | page     | true  | integer |  The page number   |       |  from the page 1    |
 | size     | true  | integer |  the amount in one page   |       |  1-50    |
 
@@ -876,7 +876,7 @@ Request parameter
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
 | filter_type     | false  | integer |  filter type   |       |   -2: The review fails; -1: user canceled; 0: to be reviewed; 1: The review passes (token to be listed); 2: token listing; 3: token listing completed       |
-| coin_symbol     | false  | string |  deposit token   |       |  ETH, ETH, ...        |
+| coin_symbol     | false  | string |  deposit token   |       |  ETH, BTC, ...        |
 | page     | true  | integer |  The page number   |       |  from the page 1    |
 | size     | true  | integer |  the amount in one page   |       |  1-50    |
 
@@ -971,7 +971,7 @@ The description of return result
     "result":{
       	"id":228,
         "createdAt": 1512756997000,
-        "coin_symbol":"LTC",                        //
+        "coin_symbol":"ETH",                        //
         "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",  // withdrawal address
         "status":3,                                 // Status, -2: The review fails; -1: user canceled; 0: to be reviewed; 1: The review passes (token to be listed); 2: token listing; 3: token listing completed
         "amount":"1.00000000",                      // amount
@@ -995,7 +995,7 @@ Example
     "result":{
       	"id":228,
         "createdAt": 1512756997000,
-        "coin_symbol":"LTC",
+        "coin_symbol":"ETH",
         "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",
         "status":3,
         "amount":"1.00000000",
@@ -1015,7 +1015,7 @@ Request parameter
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
-| pair     | true  | string |  Trading pair   |       |   ETH_BTC, ETH_BTC, ...       |
+| pair     | true  | string |  Trading pair   |       |   ETH_BTC, BTC_EUR, ...       |
 | account_type     | true  | integer |  Account type   |       |  0-spot account         |
 | order_type     | true  | integer |  Trading type   |       |  2-limit order        |
 | order_side     | true  | integer |  Trading side   |       |  1-Buy，2-Sell        |
@@ -1104,11 +1104,11 @@ Request parameter
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
-| pair     | false  | string |  Trading pair   |       |   ETH_BTC, ETH_BTC, ...       |
+| pair     | false  | string |  Trading pair   |       |   ETH_BTC, BTC_EUR, ...       |
 | account_type     | true  | integer |  Account type   |       |  0-spot account         |
 | order_side     | false  | integer |  Trading side   |       |  1-Buy，2-Sell        |
-| coin_symbol     | false  | string |  Trading Token   |       |  ETH, EOS, ...        |
-| currency_symbol     | false  | string |  Pricing Token   |       |  BTC, USDT, ...        |
+| coin_symbol     | false  | string |  Trading Token   |       |  ETH, ONT, ...        |
+| currency_symbol     | false  | string |  Pricing Token   |       |  BTC, EUR, ...        |
 | page     | true  | integer |  The page number   |       |  from the page 1    |
 | size     | true  | integer |  the amount in one page   |       |  1-50    |
 
@@ -1126,7 +1126,7 @@ The description of return result
                 "id":"100055558128036",
                 "createdAt": 1512756997000,
                 "account_type":0,  
-                "coin_symbol":"LTC",                    //Trading Token
+                "coin_symbol":"ETH",                    //Trading Token
                 "currency_symbol":"BTC",                //Pricing Token
                 "order_side":2,                         //Trading side 1-Buy, 2-Sell
                 "order_type":2,                         //2-limit order
@@ -1153,7 +1153,7 @@ Example
         "order_side": 2,
         "page": 1,
         "size": 10,
-        "coin_symbol": "LTC",
+        "coin_symbol": "ETH",
         "currency_symbol": "BTC"
     }
 }
@@ -1168,7 +1168,7 @@ Example
                 "id":"100055558128036",
                 "createdAt": 1512756997000,
                 "account_type":0,
-                "coin_symbol":"LTC", 
+                "coin_symbol":"ETH", 
                 "currency_symbol":"BTC",
                 "order_side":2,
                 "order_type":2, 
@@ -1196,7 +1196,7 @@ Request parameter
 | pair     | false  | string |  Trading pair   |       |   ETH_BTC, ETH_BTC, ...       |
 | account_type     | true  | integer |  Account type   |       |  0-spot account         |
 | order_side     | false  | integer |  Trading side   |       |  1-Buy，2-Sell        |
-| coin_symbol     | false  | string |  Trading Token   |       |  ETH, EOS, ...        |
+| coin_symbol     | false  | string |  Trading Token   |       |  ETH, ONT, ...        |
 | currency_symbol     | false  | string |  Pricing Token   |       |  BTC, USDT, ...        |
 | page     | true  | integer |  The page number   |       |  from the page 1    |
 | size     | true  | integer |  the amount in one page   |       |  1-50    |
@@ -1216,7 +1216,7 @@ The description of return result
                 "id":"100055558128036",
                 "createdAt": 1512756997000,
                 "account_type":0,  
-                "coin_symbol":"LTC",                    //Trading Token
+                "coin_symbol":"ETH",                    //Trading Token
                 "currency_symbol":"BTC",                //Pricing Token
                 "order_side":2,                         //Trading side 1-Buy, 2-Sell
                 "order_type":2,                         //2-limit order
@@ -1243,7 +1243,7 @@ Example
         "order_side": 2,
         "page": 1,
         "size": 10,
-        "coin_symbol": "LTC",
+        "coin_symbol": "ETH",
         "currency_symbol": "BTC"
     }
 }
@@ -1258,7 +1258,7 @@ Example
                 "id":"100055558128036",
                 "createdAt": 1512756997000,
                 "account_type":0, 
-                "coin_symbol":"LTC",
+                "coin_symbol":"ETH",
                 "currency_symbol":"BTC",
                 "order_side":2,
                 "order_type":2,
@@ -1376,7 +1376,7 @@ The description of return result
         "id":"100055558128036",
         "createdAt": 1512756997000,
         "account_type":0,  
-        "coin_symbol":"LTC",                    //Trading Token
+        "coin_symbol":"ETH",                    //Trading Token
         "currency_symbol":"BTC",                //Pricing Token
         "order_side":2,                         //Trading side 1-Buy, 2-Sell
         "order_type":2,                         //2-limit order
@@ -1407,8 +1407,8 @@ Example
         "id":"100055558128036",
          "createdAt": 1512756997000,
          "account_type":0,
-         "pair":"LTC_BTC",
-         "coin_symbol":"LTC",
+         "pair":"ETH_BTC",
+         "coin_symbol":"ETH",
          "currency_symbol":"BTC", 
          "order_side":2,
          "order_type":2,
@@ -1434,7 +1434,7 @@ Request parameter
 | pair     | false  | string |  Trading pair   |       |   ETH_BTC, ETH_BTC, ...       |
 | account_type     | true  | integer |  Account type   |       |  0-spot account         |
 | order_side     | false  | integer |  Trading side   |       |  1-Buy，2-Sell        |
-| coin_symbol     | false  | string |  Trading Token   |       |  ETH, EOS, ...        |
+| coin_symbol     | false  | string |  Trading Token   |       |  ETH, ONT, ...        |
 | currency_symbol     | false  | string |  Pricing Token   |       |  BTC, USDT, ...        |
 | page     | true  | integer |  The page number   |       |  from the page 1    |
 | size     | true  | integer |  the amount in one page   |       |  1-50    |
@@ -1453,7 +1453,7 @@ The description of return result
                 "id":"100055558128036",
                 "createdAt": 1512756997000,
                 "account_type":0,
-                "coin_symbol":"LTC",
+                "coin_symbol":"ETH",
                 "currency_symbol":"BTC",
                 "order_side":2,
                 "order_type":2, 
@@ -1477,7 +1477,7 @@ Example
         "order_side": 2,
         "page": 1,
         "size": 10,
-        "coin_symbol": "LTC",
+        "coin_symbol": "ETH",
         "currency_symbol": "BTC"
     }
 }
@@ -1492,7 +1492,7 @@ Example
                 "id":"100055558128036",
                 "createdAt": 1512756997000,
                 "account_type":0,
-                "coin_symbol":"LTC",
+                "coin_symbol":"ETH",
                 "currency_symbol":"BTC", 
                 "order_side":2, 
                 "order_type":2,

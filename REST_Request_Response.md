@@ -77,7 +77,7 @@ sign: The result of signing cmds (after formatting) with api secret allocated by
                 },
                 {
                     "id":2,
-                    "pair":"ETH_BTC"
+                    "pair":"BTC_EUR"
                 }
             ]
         }
@@ -122,7 +122,7 @@ msg: The description of error
                 },
                 {
                     "id":2,
-                    "pair":"ETH_BTC"
+                    "pair":"BTC_EUR"
                 }
             ]
         },
