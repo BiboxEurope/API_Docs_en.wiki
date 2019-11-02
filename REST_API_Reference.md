@@ -82,7 +82,7 @@ The description of return result
     "result":[
         {
             "id":1,// pair id
-            "pair":"BIX_BTC" // pair symbol
+            "pair":"ETH_BTC" // pair symbol
         },
         {
             "id":2,
@@ -103,7 +103,7 @@ Example
 // Response
 {
     "result":[
-        {"id":1,"pair":"BIX_BTC"},
+        {"id":1,"pair":"ETH_BTC"},
         {"id":2,"pair":"ETH_BTC"}
     ],
     "cmd":"api/pairList"
@@ -111,14 +111,14 @@ Example
 ```
 
 ### View K line
-* GET https://api.bibox.cc/v1/api?cmd=kline&pair=BIX_BTC&period=1min&size=10
+* GET https://api.bibox.cc/v1/api?cmd=kline&pair=ETH_BTC&period=1min&size=10
 * POST https://api.bibox.cc/v1/api
 
 Request parameter
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
-| pair     | true  | string | Trading pair    |       | BIX_BTC, ETH_BTC, ... |
+| pair     | true  | string | Trading pair    |       | ETH_BTC, ETH_BTC, ... |
 | period     | true  | string | K line period    |       | '1min', '3min', '5min', '15min', '30min', '1hour', '2hour', '4hour', '6hour', '12hour', 'day', 'week' |
 | size     | false  | integer | how many   |   1000    | 1-1000 |
 
@@ -154,7 +154,7 @@ Example
 {
     "cmd": "api/kline"
     "body": {
-        "pair": "BIX_BTC",
+        "pair": "ETH_BTC",
         "period": "1min",
         "size": 10
     }
@@ -200,7 +200,7 @@ The description of return result
 {
     "result":{
         "id":4,
-        "coin_symbol":"BIX",            //Trading Token
+        "coin_symbol":"ETH",            //Trading Token
         "currency_symbol":"BTC",        //Pricing Token
         "last":"0.00002704",            //24h the lastest price
         "high":"0.00003480",            //24h the highest price
@@ -232,7 +232,7 @@ Example
     "result":[
         {
             "id":4,
-            "coin_symbol":"BIX",
+            "coin_symbol":"ETH",
             "currency_symbol":"BTC",
             "last":"0.00002704",
             "high":"0.00003480",
@@ -272,14 +272,14 @@ Example
 ```
 
 ### View market quotation of a single token
-* GET https://api.bibox.cc/v1/api?cmd=market&pair=BIX_BTC
+* GET https://api.bibox.cc/v1/api?cmd=market&pair=ETH_BTC
 * POST https://api.bibox.cc/v1/api
 
 Request parameter
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
-| pair     | true  | string | Trading pair    |       | BIX_BTC, ETH_BTC, ... |
+| pair     | true  | string | Trading pair    |       | ETH_BTC, ETH_BTC, ... |
 
 
 POST request method: api/market
@@ -289,7 +289,7 @@ The description of return result
 {
     "result":{
         "id":4,
-        "coin_symbol":"BIX",            //Trading Token
+        "coin_symbol":"ETH",            //Trading Token
         "currency_symbol":"BTC",        //Pricing Token
         "last":"0.00002704",            //24h the lastest price
         "high":"0.00003480",            //24h the highest price
@@ -314,7 +314,7 @@ Example
 {
     "cmd": "api/market"
     "body": {
-        "pair": "BIX_BTC"
+        "pair": "ETH_BTC"
     }
 }
 
@@ -323,7 +323,7 @@ Example
     "result":[
         {
             "id":4,
-            "coin_symbol":"BIX",
+            "coin_symbol":"ETH",
             "currency_symbol":"BTC",
             "last":"0.00002704",
             "high":"0.00003480",
@@ -345,7 +345,7 @@ Example
 ```
 
 ### View the depth of the market
-* GET https://api.bibox.cc/v1/api?cmd=depth&pair=BIX_BTC&size=10
+* GET https://api.bibox.cc/v1/api?cmd=depth&pair=ETH_BTC&size=10
 * POST https://api.bibox.cc/v1/api
 
 
@@ -353,7 +353,7 @@ Request parameter
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
-| pair     | true  | string | Trading pair    |       | BIX_BTC, ETH_BTC, ... |
+| pair     | true  | string | Trading pair    |       | ETH_BTC, ETH_BTC, ... |
 | size     | false  | integer | how many   |   200    | 1-200 |
 
 
@@ -363,7 +363,7 @@ The description of return result
 ```
 {
     "result":{
-        "pair":"BIX_BTC",
+        "pair":"ETH_BTC",
         "update_time":1510983122681,
         "asks":[                            //The depth of sellers
             {
@@ -391,14 +391,14 @@ Example
 {
     "cmd": "api/depth"
     "body": {
-        "pair": "BIX_BTC"
+        "pair": "ETH_BTC"
     }
 }
 
 // Response
 {
     "result":{
-        "pair":"BIX_BTC",
+        "pair":"ETH_BTC",
         "update_time":1510983122681,
         "asks":[                            //The depth of sellers
             {
@@ -423,14 +423,14 @@ Example
 
 
 ### View trading record history
-* GET https://api.bibox.cc/v1/api?cmd=deals&pair=BIX_BTC&size=10
+* GET https://api.bibox.cc/v1/api?cmd=deals&pair=ETH_BTC&size=10
 * POST https://api.bibox.cc/v1/api
 
 Request parameter
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
-| pair     | true  | string | Trading pair    |       | BIX_BTC, ETH_BTC, ... |
+| pair     | true  | string | Trading pair    |       | ETH_BTC, ETH_BTC, ... |
 | size     | false  | integer | how many   |   200    | 1-200 |
 
 
@@ -491,14 +491,14 @@ Example
 ```
 
 ### View the market ticker
-* GET https://api.bibox.cc/v1/api?cmd=ticker&pair=BIX_BTC
+* GET https://api.bibox.cc/v1/api?cmd=ticker&pair=ETH_BTC
 * POST https://api.bibox.cc/v1/api
 
 Request parameter
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
-| pair     | true  | string | Trading pair    |       | BIX_BTC, ETH_BTC, ... |
+| pair     | true  | string | Trading pair    |       | ETH_BTC, ETH_BTC, ... |
 
 POST request method: api/ticker
 
@@ -506,7 +506,7 @@ The description of return result
 ```
 {
     "result":{
-        "pair":"BIX_BTC",           //Trading pair
+        "pair":"ETH_BTC",           //Trading pair
         "buy":"0.00582132",         //The highest bid price
         "buy_amount":"1",           //The highest bid amount
         "high":"0.00778847",        //24h The highest price
@@ -529,14 +529,14 @@ Example
 {
     "cmd": "api/ticker"
     "body": {
-        "pair": "BIX_BTC"
+        "pair": "ETH_BTC"
     }
 }
 
 // Response
 {
     "result":{
-        "pair":"BIX_BTC",           //Trading pair
+        "pair":"ETH_BTC",           //Trading pair
         "buy":"0.00582132",         //The highest bid price
         "buy_amount":"1",           //The highest bid amount
         "high":"0.00778847",        //24h The highest price
@@ -577,7 +577,7 @@ The description of return result
             "USDT":"1",                 //the minimum money applies to the PAIRs of USDT-denominated
             "DAI":"1",                  //the minimum money applies to the PAIRs of DAI-denominated
             "GUSD":"1",
-            "BIX":"3",
+            "ETH":"3",
             "BTC":"0.0002",
             "ETH":"0.005"
         }
@@ -631,7 +631,7 @@ The description of return result
                 "USDValue":"8945419.86", 
             },
             {
-                "coin_symbol":"BIX",
+                "coin_symbol":"ETH",
                 "balance":"712.79411732",
                 "freeze":"0.00000000",
                 "BTCValue":"1100.35043000",
@@ -685,7 +685,7 @@ Example
                 "USDValue":"8945419.86",
             },
             {
-                "coin_symbol":"BIX",
+                "coin_symbol":"ETH",
                 "balance":"712.79411732",
                 "freeze":"0.00000000",
                 "BTCValue":"1100.35043000",
@@ -706,7 +706,7 @@ Request parameter
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
-| coin_symbol     | true  | string |  deposit Token   |       |  BIX, EOS, ...        |
+| coin_symbol     | true  | string |  deposit Token   |       |  ETH, EOS, ...        |
 
 
 POST request method: transfer/transferIn
@@ -724,7 +724,7 @@ Example
 {
     "cmd": "transfer/transferIn"
     "body":{
-        "coin_symbol":"BIX"
+        "coin_symbol":"ETH"
     }
 }
 
@@ -743,7 +743,7 @@ Request parameter
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
-| coin_symbol     | true  | string |  withdraw Token   |       |  BIX, ETH, ...        |
+| coin_symbol     | true  | string |  withdraw Token   |       |  ETH, ETH, ...        |
 | amount     | true  | double |  withdraw amount   |       |          |
 | totp_code     | false  | integer |  google code  |       |  New address required,Old address ignored     |
 | trade_pwd     | false  | string |  trade password   |       | New address required,Old address ignored       |
@@ -767,7 +767,7 @@ Example
 {
     "cmd": "transfer/transferOut"
     "body":{
-        "coin_symbol":"BIX",
+        "coin_symbol":"ETH",
         "amount":1,
         "totp_code":703634,
         "trade_pwd":"12345678",
@@ -793,7 +793,7 @@ Request parameter
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
 | filter_type     | false  | integer |  filter type   |    0   |   0-all，1-deposit is in process，2-deposit finished，3-deposit failed       |
-| coin_symbol     | false  | string |  deposit token   |       |  BIX, ETH, ...        |
+| coin_symbol     | false  | string |  deposit token   |       |  ETH, ETH, ...        |
 | page     | true  | integer |  The page number   |       |  from the page 1    |
 | size     | true  | integer |  the amount in one page   |       |  1-50    |
 
@@ -815,7 +815,7 @@ The description of return result
                 "status":2                                 // status,  1-deposit is in process，2-deposit finished，3-deposit failed
             },
             {
-                "coin_symbol":"BIX",
+                "coin_symbol":"ETH",
                 "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",
                 "amount":"1.00000000",
                 "confirmCount":"15",
@@ -854,7 +854,7 @@ Example
                 "status":2                 
             },
             {
-                "coin_symbol":"BIX",
+                "coin_symbol":"ETH",
                 "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",
                 "amount":"1.00000000",
                 "confirmCount":"15",
@@ -876,7 +876,7 @@ Request parameter
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
 | filter_type     | false  | integer |  filter type   |       |   -2: The review fails; -1: user canceled; 0: to be reviewed; 1: The review passes (token to be listed); 2: token listing; 3: token listing completed       |
-| coin_symbol     | false  | string |  deposit token   |       |  BIX, ETH, ...        |
+| coin_symbol     | false  | string |  deposit token   |       |  ETH, ETH, ...        |
 | page     | true  | integer |  The page number   |       |  from the page 1    |
 | size     | true  | integer |  the amount in one page   |       |  1-50    |
 
@@ -899,7 +899,7 @@ The description of return result
                 "status":-2                                 // Status, -2: The review fails; -1: user canceled; 0: to be reviewed; 1: The review passes (token to be listed); 2: token listing; 3: token listing completed
             },
             {
-                "coin_symbol":"BIX",
+                "coin_symbol":"ETH",
                 "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",
                 "amount":"1.00000000",
                 "fee":"0.00000000",
@@ -939,7 +939,7 @@ Example
                 "status":-2
             },
             {
-                "coin_symbol":"BIX",
+                "coin_symbol":"ETH",
                 "to_address":"xxxxxxxxxxxxxxxxxxxxxxxxxx",
                 "amount":"1.00000000",
                 "fee":"0.00000000",
@@ -1015,7 +1015,7 @@ Request parameter
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
-| pair     | true  | string |  Trading pair   |       |   BIX_BTC, ETH_BTC, ...       |
+| pair     | true  | string |  Trading pair   |       |   ETH_BTC, ETH_BTC, ...       |
 | account_type     | true  | integer |  Account type   |       |  0-spot account         |
 | order_type     | true  | integer |  Trading type   |       |  2-limit order        |
 | order_side     | true  | integer |  Trading side   |       |  1-Buy，2-Sell        |
@@ -1040,7 +1040,7 @@ Example
     "cmd": "orderpending/trade",
     "index": 12345,                  //random index, specific one in a batch
     "body": {
-        "pair": "BIX_BTC",           
+        "pair": "ETH_BTC",           
         "account_type": 0, 
         "order_type": 2, 
         "order_side": 1,
@@ -1104,10 +1104,10 @@ Request parameter
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
-| pair     | false  | string |  Trading pair   |       |   BIX_BTC, ETH_BTC, ...       |
+| pair     | false  | string |  Trading pair   |       |   ETH_BTC, ETH_BTC, ...       |
 | account_type     | true  | integer |  Account type   |       |  0-spot account         |
 | order_side     | false  | integer |  Trading side   |       |  1-Buy，2-Sell        |
-| coin_symbol     | false  | string |  Trading Token   |       |  BIX, EOS, ...        |
+| coin_symbol     | false  | string |  Trading Token   |       |  ETH, EOS, ...        |
 | currency_symbol     | false  | string |  Pricing Token   |       |  BTC, USDT, ...        |
 | page     | true  | integer |  The page number   |       |  from the page 1    |
 | size     | true  | integer |  the amount in one page   |       |  1-50    |
@@ -1193,10 +1193,10 @@ Request parameter
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
-| pair     | false  | string |  Trading pair   |       |   BIX_BTC, ETH_BTC, ...       |
+| pair     | false  | string |  Trading pair   |       |   ETH_BTC, ETH_BTC, ...       |
 | account_type     | true  | integer |  Account type   |       |  0-spot account         |
 | order_side     | false  | integer |  Trading side   |       |  1-Buy，2-Sell        |
-| coin_symbol     | false  | string |  Trading Token   |       |  BIX, EOS, ...        |
+| coin_symbol     | false  | string |  Trading Token   |       |  ETH, EOS, ...        |
 | currency_symbol     | false  | string |  Pricing Token   |       |  BTC, USDT, ...        |
 | page     | true  | integer |  The page number   |       |  from the page 1    |
 | size     | true  | integer |  the amount in one page   |       |  1-50    |
@@ -1309,7 +1309,7 @@ The description of return result
                 "amount":"497.6722",          //order amount
                 "money":"0.00588746",         //currency amount (price * amount)
                 "fee":"0.00000000",           //fee amount
-                "pay_bix":0,                  //pay bix for fee
+                "pay_ETH":0,                  //pay ETH for fee
                 "fee_symbol":"ETH",           //fee token symbol
                 "relay_id":"11221615825364891" // order id
             }
@@ -1345,7 +1345,7 @@ Example
                 "amount":"497.6722",          //order amount
                 "money":"0.00588746",         //currency amount (price * amount)
                 "fee":"0.00000000",           //fee amount
-                "pay_bix":0,                  //pay bix for fee
+                "pay_ETH":0,                  //pay ETH for fee
                 "fee_symbol":"ETH",           //fee token symbol
                 "relay_id":"11221615825364891" // order id
             }
@@ -1431,10 +1431,10 @@ Request parameter
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
-| pair     | false  | string |  Trading pair   |       |   BIX_BTC, ETH_BTC, ...       |
+| pair     | false  | string |  Trading pair   |       |   ETH_BTC, ETH_BTC, ...       |
 | account_type     | true  | integer |  Account type   |       |  0-spot account         |
 | order_side     | false  | integer |  Trading side   |       |  1-Buy，2-Sell        |
-| coin_symbol     | false  | string |  Trading Token   |       |  BIX, EOS, ...        |
+| coin_symbol     | false  | string |  Trading Token   |       |  ETH, EOS, ...        |
 | currency_symbol     | false  | string |  Pricing Token   |       |  BTC, USDT, ...        |
 | page     | true  | integer |  The page number   |       |  from the page 1    |
 | size     | true  | integer |  the amount in one page   |       |  1-50    |

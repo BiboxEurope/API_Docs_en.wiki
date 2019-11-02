@@ -13,7 +13,7 @@ BiboxEurope REST API parameter standard, supports a batch of requests, please re
             "cmd": "orderpending/trade",
             "index": 1234567,
             "body": {
-                "pair": "BIX_BTC",
+                "pair": "ETH_BTC",
                 ... //other parameters
             }
         },
@@ -37,14 +37,14 @@ BiboxEurope REST API parameter standard, supports a batch of requests, please re
         {
             "cmd": "api/ticker",
             "body": {
-                "pair": "BIX_BTC"
+                "pair": "ETH_BTC"
             }
         },
         
         {
             "cmd": "api/depth",
             "body": {
-                "pair": "BIX_BTC",
+                "pair": "ETH_BTC",
                 "size": 10,
             }
         }
@@ -73,7 +73,7 @@ sign: The result of signing cmds (after formatting) with api secret allocated by
             "result":[
                 {
                     "id":1,
-                    "pair":"BIX_BTC"
+                    "pair":"ETH_BTC"
                 },
                 {
                     "id":2,
@@ -118,7 +118,7 @@ msg: The description of error
             "result":[
                 {
                     "id":1,
-                    "pair":"BIX_BTC"
+                    "pair":"ETH_BTC"
                 },
                 {
                     "id":2,

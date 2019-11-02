@@ -111,7 +111,7 @@ Use channel to Subcribe data, the grammar is as follows
 | Ticker        | bibox_sub_spot_$pair_ticker       | Ticker，return the information of lastest price, the lowest ask price and volume, the highest bid pirce and volume of specific trading pairs                               |
 | Deals         | bibox_sub_spot_$pair_deals        | trading records, including the information of trading price, trading volume, trading sides                                    |
 
-* `$pair` a trading pair, **must be capitalized**，optional values: { ETH_BTC, BIX_ETH, BTC_EUR, ETH_EUR...... }
+* `$pair` a trading pair, **must be capitalized**，optional values: { ETH_BTC, BTC_GBP, BTC_EUR, ETH_EUR...... }
 
 ### 6. Subscribe(addChannel)
 

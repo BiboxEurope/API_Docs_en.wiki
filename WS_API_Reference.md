@@ -666,7 +666,7 @@ Credit account assets
      "data":{
          "assets":{                                 //Type of Assets
              "credit":{                             //Credit assets
-                 "ETH_USDT":{                       //Pair
+                 "ETH_EUR":{                       //Pair
                      "ETH":{
                          "balance":"681.74441804",  //Available
                          "freeze":"0.00000000"      //Freeze
@@ -691,7 +691,7 @@ Credit account assets
      }
  }]
 ```
-Note: Credit account assets are distinguished by Pair. The same currencies under different pairs (such as the USDT in ETH_USDT and BTC_EUR) are not related to each other.
+Note: Credit account assets are distinguished by Pair. The same currencies under different pairs (such as the USDT in ETH_EUR and BTC_EUR) are not related to each other.
 
 Pending orders
 ```
