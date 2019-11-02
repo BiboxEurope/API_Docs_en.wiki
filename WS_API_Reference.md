@@ -158,7 +158,7 @@ The example of subscribing success return data
     [
         {
             "id":1,
-            "coin_symbol":"BIX",
+            "coin_symbol":"ETH",
             "currency_symbol":"BTC",
             "last":"0.00006604",
             "high":"0.00006712",
@@ -176,7 +176,7 @@ The example of subscribing success return data
         },
         {
             "id":2,
-            "coin_symbol":"BIX",
+            "coin_symbol":"ETH",
             "currency_symbol":"ETH",
             "last":"0.00190235",
             "high":"0.00192190",
@@ -228,7 +228,7 @@ Client will receive the incremental data as long as **Market** updates, for exam
     [
         {
             "id":1,
-            "coin_symbol":"BIX",
+            "coin_symbol":"ETH",
             "currency_symbol":"BTC",
             "last":"0.00006604",
             "high":"0.00006712",
@@ -260,7 +260,7 @@ After buliding the connection with WebSocket API, sending the data with the foll
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ------------ | ----- | ------ | ----------------- | ----- | ---------------------------------------- |
-| pair       | true  | string | Trading pair                |       | ETH_BTC, BIX_ETH, BTC_EUR, ETH_EUR......|
+| pair       | true  | string | Trading pair                |       | ETH_BTC, BTC_CHF, BTC_EUR, ETH_EUR......|
 
 
 **the example of subscribing correctly**
@@ -361,7 +361,7 @@ Client will receive the all measured data as long as **Depth** updates, for exam
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ------------ | ----- | ------ | ----------------- | ----- | ---------------------------------------- |
-| pair       | true  | string | Trading pair                |       | ETH_BTC, BIX_ETH, BTC_EUR, ETH_EUR......|
+| pair       | true  | string | Trading pair                |       | ETH_BTC, BTC_CHF, BTC_EUR, ETH_EUR......|
 
 
 **the example of subscribing correctly**
@@ -447,7 +447,7 @@ Client will receive the incremental data as long as **Deals** updates, for examp
 
 | Name        | Necessary or not | Type   | Description | Default  | Value Range |
 | ------------ | ----- | ------ | ----------------- | ----- | ---------------------------------------- |
-| pair       | true  | string | Trading pair                |       | ETH_BTC, BIX_ETH, BTC_EUR, ETH_EUR......|
+| pair       | true  | string | Trading pair                |       | ETH_BTC, BTC_CHF, BTC_EUR, ETH_EUR......|
 
 
 **the example of subscribing correctly**
@@ -643,7 +643,7 @@ Normal account assets
      "data":{
          "assets":{                             //Type of Assets
              "normal":{                         //Normal assets
-                 "BIX":{
+                 "ETH":{
                      "balance":"497.59601765",  //Available
                      "freeze":"0.00000000"      //Freeze   
                  },
@@ -666,8 +666,8 @@ Credit account assets
      "data":{
          "assets":{                                 //Type of Assets
              "credit":{                             //Credit assets
-                 "BIX_USDT":{                       //Pair
-                     "BIX":{
+                 "ETH_USDT":{                       //Pair
+                     "ETH":{
                          "balance":"681.74441804",  //Available
                          "freeze":"0.00000000"      //Freeze
                      },
@@ -691,7 +691,7 @@ Credit account assets
      }
  }]
 ```
-Note: Credit account assets are distinguished by Pair. The same currencies under different pairs (such as the USDT in BIX_USDT and BTC_EUR) are not related to each other.
+Note: Credit account assets are distinguished by Pair. The same currencies under different pairs (such as the USDT in ETH_USDT and BTC_EUR) are not related to each other.
 
 Pending orders
 ```
