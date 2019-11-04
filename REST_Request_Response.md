@@ -2,6 +2,25 @@
 
 BiboxEurope REST API parameter standard, supports a batch of requests, please read carefully. 
 
+### header
+
+* To prevent replay attacks, all header requests must have a time stamp of the parameter X-Ca-Nonce for API requests
+
+```
+// node.js demo
+request.post({
+        url: url, form: params, headers: {'X-Ca-Nonce': Date.now()}
+    }, function (error, response, body) {
+        if (!error && response && response.statusCode === 200) {
+            let result = JSON.parse(body);
+            callBack(result);
+        } else {
+            console.log('err: ', error);
+            callBack(error);
+        }
+    });
+```
+
 ### Request Parameter
 
 * the request format of requiring apikey
