@@ -554,36 +554,35 @@ Example
 }
 ```
 ### The trade parameter specification
-* GET https://api.bibox.cc/v1/orderpending?cmd=tradeLimit
 
-Request parameter
-
-| Name        | Necessary or not | Type   | Description | Default  | Value Range |
-| ----------- | ---------------- | ------ | ----------- | --------- | ---------- |
-
-The description of return result
+The description
 ```
 {
-    "result":{
-        "min_trade_price":{             //the minimum price
-            "default":"0.00000001",     //the default minimum price, applies to all PAIRs except the PAIRs of USDT-denominated and DAI-denominated
-            "USDT":"0.0001",            //the minimum price applies to the PAIRs of USDT-denominated, more than 0.0001 of the decimal part will be automatically discarded
-            "DAI":"0.0001"              //the minimum price applies to the PAIRs of DAI-denominated, more than 0.0001 of the decimal part will be automatically discarded
+    "result": {
+        "min_trade_price": {  //Minimum price of trading
+            "default": "0.01", //The minimum price of regular trading pairs are 0.01
+            "ETH_BTC": "0.00000001",//The minimum price of ETH_BTC trading pairs are 0.00000001, and the digits after the 8th decimal will be truncated. 
+            "ONT_CHF": "0.001",//The minimum price of ONF_CHF trading pairs are 0.001, and the digits after the 3rd decimal will be truncated. 
+            "ONT_EUR": "0.001",//The minimum price of ONT_EUR trading pairs are 0.001, and the digits after the 3rd decimal will be truncated. 
+            "XRP_EUR": "0.0001",//The minimum price of XRP_EUR trading pairs are 0.0001, and the digits after the 4th decimal will be truncated. 
+            "XRP_CHF": "0.0001",//The minimum price of XRP_CHF trading pairs are 0.0001, and the digits after the 4th decimal will be truncated. 
+            "XRP_GBP": "0.0001",//The minimum price of XRP_GBP trading pairs are 0.0001, and the digits after the 4th decimal will be truncated. 
+            "other": "0.01"//The minimum price of other currencies are 0.01, and the digits after the 2nd decimal will be truncated.
         },
-        "min_trade_amount":{            //the minimum amount
-            "default":"0.0001"          //the minimum amount applies to all PAIRs, more than 0.0001 of the decimal part will be automatically discarded
+        "min_trade_amount": {//Minimum amount of trading
+            "default": "0.0001",//The minimum amount of trading is 0.0001, the digits after the 4th decimal will be truncated, and this applies to all the trading pairs.
+
         },
-        "min_trade_money":{             //the minimum money (money = price * amount)
-            "USDT":"1",                 //the minimum money applies to the PAIRs of USDT-denominated
-            "DAI":"1",                  //the minimum money applies to the PAIRs of DAI-denominated
-            "GUSD":"1",
-            "ETH":"3",
-            "BTC":"0.0002",
-            "ETH":"0.005"
+        "min_trade_money": {//the minimum money (money = price * amount)
+            "BTC": "0.0002",//the minimum money applies to the PAIRs of BTC-denominated
+            "EUR": "5",//the minimum money applies to the PAIRs of EUR-denominated
+            "CHF": "5",//the minimum money applies to the PAIRs of CHF-denominated
+            "GBP": "5",//the minimum money applies to the PAIRs of GBP-denominated
         }
     },
-    "cmd":"tradeLimit"
+    "cmd": "tradeLimit"
 }
+
 ```
 
 ## Users Asset Information (needs apikey)
